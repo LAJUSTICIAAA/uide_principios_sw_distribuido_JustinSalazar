@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+}
+
+group = 'uide.distribuido'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.json:json:20240303'
+    implementation 'javazoom:jlayer:1.0.1'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def targetHost = project.findProperty('host') ?: 'localhost'
+def targetPort = project.findProperty('port') ?: '8080'
+
+tasks.register('runServer', JavaExec) {
+    group = 'application'
+    description = 'Inicia el servidor TCP del juego de trivia'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tcp.TriviaServer'
+    args = [targetPort.toString()]
+    standardInput = System.in
+    jvmArgs = ['-Dfile.encoding=UTF-8']
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'application'
+    description = 'Inicia el cliente TCP con interfaz gráfica Swing'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tcp.TriviaClient'
+    args = [targetHost.toString(), targetPort.toString()]
+    jvmArgs = ['-Dfile.encoding=UTF-8']
+}

@@ -1,0 +1,5 @@
+**/build/
+**/bin/
+**/.gradle/
+*.class
+.DS_Store
