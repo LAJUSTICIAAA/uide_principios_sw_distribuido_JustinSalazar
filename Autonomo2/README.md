@@ -28,7 +28,7 @@ Si se prueba en otra máquina (por ejemplo en Kali), se puede pasar la IP y puer
 
 ```bash
 ./gradlew runServer -Pport=8080
-.\gradlew.bat runClient -Phost=192.168.100.68 -Pport=8080
+.\gradlew.bat runClient "-Phost=192.168.100.68" "-Pport=8080"
 ```
 
 ### Versión UDP
