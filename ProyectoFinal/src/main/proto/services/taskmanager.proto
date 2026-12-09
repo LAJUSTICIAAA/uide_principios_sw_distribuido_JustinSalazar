@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "service";
+option java_outer_classname = "TaskManagerProto";
+
+package services;
+
+service TaskManager {
+  rpc addTask (AddTaskReq) returns (AddTaskRes) {}
+  rpc listTasks (ListTasksReq) returns (ListTasksRes) {}
+  rpc completeTask (CompleteTaskReq) returns (CompleteTaskRes) {}
+}
+
+message AddTaskReq {
+  string title = 1;
+  string category = 2;
+  string priority = 3;
+}
+
+message AddTaskRes {
+  bool isSuccess = 1;
+  int32 id = 2;
+  string message = 3;
+  string error = 4;
+}
+
+message ListTasksReq {
+  string filter = 1;
+}
+
+message ListTasksRes {
+  bool isSuccess = 1;
+  repeated TaskItem tasks = 2;
+  string error = 3;
+}
+
+message CompleteTaskReq {
+  int32 id = 1;
+}
+
+message CompleteTaskRes {
+  bool isSuccess = 1;
+  TaskItem task = 2;
+  string message = 3;
+  string error = 4;
+}
+
+message TaskItem {
+  int32 id = 1;
+  string title = 2;
+  string category = 3;
+  string priority = 4;
+  bool completed = 5;
+}

@@ -1,0 +1,18 @@
+# Gradle
+.gradle/
+build/
+
+# Salidas de compilacion e IDEs
+bin/
+out/
+.vscode/
+.idea/
+*.iml
+
+# Logs y archivos temporales
+*.log
+*.lck
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
